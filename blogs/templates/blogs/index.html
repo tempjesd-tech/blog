@@ -1,0 +1,21 @@
+{% extends "blogs/base.html" %}
+
+
+{% block content %}
+<p>Postagens Recentes</p>
+<a href="{% url 'blogs:new_post' %}">Adicionar novo post</a>
+<ul>
+	{% for post in posts %}
+		<li>
+			<h3>{{ post.title }}</h3>
+			<p><small>{{ post.date_added|date:"d/m/Y H:i" }}</small></p>
+			<p>{{ post.text|linebreaks }}</p>
+			<a href="{% url 'blogs:edit_post' post.id %}">Editar post</a>
+			<hr>
+		</li>
+	{% empty %}
+		<li>Nenhuma postagem encontrada.</li>
+	{% endfor %}
+</ul>
+
+{% endblock content %}

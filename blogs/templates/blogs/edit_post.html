@@ -1,0 +1,6 @@
+<h1>Editar Post</h1>
+<form action="{% url 'blogs:edit_post' post.id %}" method='post'>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button name="submit">Salvar Alterações</button>
+</form>

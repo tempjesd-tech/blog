@@ -1,0 +1,6 @@
+<h1>Novo Post</h1>
+<form action="{% url 'blogs:new_post' %}" method='post'>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button name="submit">Publicar</button>
+</form>
