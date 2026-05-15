@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-_$b@0-c$n@$f00k-f217l6oo-+x523$%l)hnlh)lttv#uyz3aw
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -43,6 +43,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -123,3 +124,8 @@ LOGOUT_REDIRECT_URL = 'blogs:index'
 
 #Minhas configurações
 LOGIN_URL = '/users/login/'
+
+import os
+   STATIC_URL = 'static/'
+   STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+   STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
